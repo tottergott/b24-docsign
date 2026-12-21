@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f0" />
+    <meta
+      name="description"
+      content="Передача авторских материалов и оформление документов VR Concept."
+    />
+    <title>Передача материалов — VR Concept</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="VR Concept — главная">
+        <span class="brand-name">VR Concept</span>
+      </a>
+      <span class="topbar-note">Передача материалов</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow">Здравствуйте!</p>
+          <h1>Передача материалов</h1>
+          <p class="intro-description">
+            Расскажите немного о себе и проекте, выберите документы и прикрепите файлы.
+            После отправки мы получим вашу заявку.
+          </p>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <nav class="progress-panel" aria-label="Этапы заполнения">
+          <ol class="progress-list">
+            <li class="progress-item is-active" data-progress="1">
+              <span class="progress-number">1</span>
+              <span><strong>Контакты</strong><small>О вас и проекте</small></span>
+            </li>
+            <li class="progress-item" data-progress="2">
+              <span class="progress-number">2</span>
+              <span><strong>Материалы</strong><small>Документы и файлы</small></span>
+            </li>
+            <li class="progress-item" data-progress="3">
+              <span class="progress-number">3</span>
+              <span><strong>Проверка</strong><small>Перед отправкой</small></span>
+            </li>
+          </ol>
+        </nav>
+
+        <section class="form-panel" aria-labelledby="form-title">
+          <div class="form-heading">
+            <div>
+              <p class="section-kicker" id="step-kicker">Шаг 1 из 3</p>
+              <h2 id="form-title">Контактные данные</h2>
+              <p class="form-subtitle" id="form-subtitle">Укажите, как с вами связаться и к какому проекту относятся материалы.</p>
+            </div>
+            <span class="required-hint"><span>*</span> Обязательные поля</span>
+          </div>
+
+          <div id="form-error" class="alert alert-error" role="alert" hidden></div>
+          <div id="form-notice" class="alert alert-info" role="status" hidden></div>
+
+          <form id="submission-form" novalidate>
+            <div class="form-step is-visible" data-step="1">
+              <div class="field-grid">
+                <label class="field field-full">
+                    <span>Имя и фамилия <b>*</b></span>
+                    <input name="name" autocomplete="name" placeholder="Имя Фамилия" required minlength="2" maxlength="200" />
+                  <small class="field-error" data-error-for="name"></small>
+                </label>
+                <label class="field">
+                  <span>Электронная почта <b>*</b></span>
+                  <input name="email" type="email" autocomplete="email" placeholder="you@example.ru" required maxlength="254" />
+                  <small class="field-error" data-error-for="email"></small>
+                </label>
+                <label class="field">
+                  <span>Телефон <b>*</b></span>
+                  <input name="phone" type="tel" autocomplete="tel" placeholder="+7" required minlength="5" maxlength="40" />
+                  <small class="field-error" data-error-for="phone"></small>
+                </label>
+                <label class="field field-full">
+                  <span>Название проекта <b>*</b></span>
+                  <input name="project" placeholder="Название или короткое описание" required maxlength="300" />
+                  <small class="field-error" data-error-for="project"></small>
+                </label>
+              </div>
+              <div class="privacy-note">
+                <span class="privacy-icon" aria-hidden="true">↗</span>
+                <p>Форма не требует регистрации в Битрикс24. Все поля со звёздочкой обязательны.</p>
+              </div>
+            </div>
+
+            <div class="form-step" data-step="2">
+              <fieldset class="document-options">
+                <legend>Какие документы оформить? <b>*</b></legend>
+                <p class="fieldset-hint">Можно отметить несколько вариантов.</p>
+                <div class="option-grid">
+                  <label class="choice-card">
+                    <input type="checkbox" name="documentTypes" value="agreement" checked />
+                    <span class="custom-check" aria-hidden="true"></span>
+                    <span class="choice-copy"><strong>Соглашение</strong><small>Об условиях сотрудничества</small></span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="documentTypes" value="transfer_act" />
+                    <span class="custom-check" aria-hidden="true"></span>
+                    <span class="choice-copy"><strong>Акт передачи</strong><small>Перечень передаваемых материалов</small></span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="documentTypes" value="license" />
+                    <span class="custom-check" aria-hidden="true"></span>
+                    <span class="choice-copy"><strong>Лицензионный договор</strong><small>Использование материалов</small></span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="checkbox" name="documentTypes" value="other" />
+                    <span class="custom-check" aria-hidden="true"></span>
+                    <span class="choice-copy"><strong>Другое</strong><small>Обсудим индивидуально</small></span>
+                  </label>
+                </div>
+                <small class="field-error" data-error-for="documents"></small>
+              </fieldset>
+
+              <section class="upload-section" aria-labelledby="upload-title">
+                <div class="upload-title-row">
+                  <div>
+                    <h3 id="upload-title">Ваши материалы <b>*</b></h3>
+                    <p>Прикрепите один или несколько файлов.</p>
+                  </div>
+                  <span class="file-count" id="file-count">0 файлов</span>
+                </div>
+                <label class="dropzone" id="dropzone" for="file-input">
+                  <input id="file-input" type="file" multiple />
+                  <span class="upload-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v3A2.5 2.5 0 0 0 7.5 20h9a2.5 2.5 0 0 0 2.5-2.5v-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                  <strong>Выберите файлы</strong>
+                  <span>или перетащите их сюда</span>
+                  <small id="file-guidance">До 20 МБ каждый · Документы, изображения, презентации, архивы и код</small>
+                </label>
+                <div id="file-list" class="file-list" aria-live="polite"></div>
+                <small class="field-error" data-error-for="files"></small>
+              </section>
+            </div>
+
+            <div class="form-step" data-step="3">
+              <section class="review-card">
+                <div class="review-heading">
+                  <div><h3>Проверьте заявку</h3><p>Если нужно что-то поправить, вернитесь к предыдущему шагу.</p></div>
+                  <button class="text-button" type="button" data-edit-step="1">Изменить</button>
+                </div>
+                <dl class="review-details" id="review-details"></dl>
+                <div class="review-files" id="review-files"></div>
+              </section>
+
+              <section class="preview-card" id="preview-card">
+                <div class="preview-heading">
+                  <div><h3>Документы для проверки</h3><p id="preview-message">Если документы будут сформированы, их можно будет открыть здесь до подписания.</p></div>
+                </div>
+                <div class="document-previews" id="document-previews"></div>
+                <div class="preview-empty" id="preview-empty"><span>Документы пока не готовы.</span></div>
+              </section>
+
+              <div class="consent-list">
+                <label class="consent-row">
+                  <input type="checkbox" name="consentPersonal" required />
+                  <span class="consent-check" aria-hidden="true"></span>
+                  <span>Я согласен(-на) на <a href="privacy.html" target="_blank" rel="noopener">обработку персональных данных</a> <b>*</b></span>
+                </label>
+                <label class="consent-row">
+                  <input type="checkbox" name="consentTerms" required />
+                  <span class="consent-check" aria-hidden="true"></span>
+                  <span>Я согласен(-на) с условиями передачи материалов <b>*</b></span>
+                </label>
+                <small class="field-error" data-error-for="consents"></small>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button class="button button-quiet" id="back-button" type="button" hidden>
+                <span aria-hidden="true">←</span> Назад
+              </button>
+              <span class="footer-spacer"></span>
+              <button class="button button-primary" id="next-button" type="button">
+                Дальше <span aria-hidden="true">→</span>
+              </button>
+              <button class="button button-primary" id="submit-button" type="submit" hidden>
+                <span class="button-label">Отправить заявку</span><span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+
+          <section class="success-screen" id="success-screen" hidden>
+            <p class="section-kicker">Заявка отправлена</p>
+            <h2>Спасибо, материалы получены.</h2>
+            <p class="success-copy">Мы сохранили заявку. Здесь можно проверить её статус.</p>
+            <div class="success-status">
+              <span><strong id="success-status-title">Передаём материалы</strong><small id="success-status-description">Это может занять несколько минут.</small></span>
+            </div>
+            <p class="submission-reference">Номер заявки <code id="submission-reference"></code></p>
+            <button type="button" class="button button-quiet" id="check-status">Обновить статус <span aria-hidden="true">↻</span></button>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <span>VR Concept</span><span>Если возник вопрос, обратитесь к своему менеджеру.</span>
+    </footer>
+    <script src="api-config.js"></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
