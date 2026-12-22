@@ -1,0 +1,86 @@
+{
+  "run_at_utc": "2026-12-22T04:56:28.628374Z",
+  "synthetic_files": {
+    "valid_docx": "author_description.docx",
+    "valid_pptx": "project_slides.pptx",
+    "valid_png": "diagram.png",
+    "valid_pdf": "license_draft.pdf",
+    "valid_py": "sample_module.py",
+    "valid_zip": "materials_bundle.zip",
+    "empty_txt": "empty.txt",
+    "broken_pdf": "broken.pdf",
+    "renamed_exe": "renamed_exe.pdf",
+    "double_ext": "contract.pdf.exe",
+    "corrupted_zip": "corrupted.zip",
+    "traversal_zip": "traversal.zip",
+    "null_txt": "binary_in_text.txt"
+  },
+  "results": [
+    {
+      "id": "QA-PDF-01",
+      "title": "Склейка исходного PDF с листом ПЭП и метаданными",
+      "status": "PASS",
+      "detail": "Страниц: 2, original_sha256=8e7b65e0422c1dac…, signed_sha256=c8f9c9acac2736e1…"
+    },
+    {
+      "id": "QA-PDF-02",
+      "title": "Обнаружение подмены 1 байта подписанного PDF по SHA-256",
+      "status": "PASS",
+      "detail": "expected=c8f9c9acac2736e1…, actual=35d31c2a6810e643… (расхождение зафиксировано)"
+    },
+    {
+      "id": "QA-BAD-01",
+      "title": "Отклонение битого PDF (broken.pdf)",
+      "status": "PASS",
+      "detail": "PdfReader выбросил ошибку разбора повреждённого PDF"
+    },
+    {
+      "id": "QA-BAD-02",
+      "title": "Обнаружение подменённого EXE с расширением .pdf (magic bytes)",
+      "status": "PASS",
+      "detail": "Сигнатура MZ не совпадает с %PDF- (должно блокироваться валидатором)"
+    },
+    {
+      "id": "QA-BAD-03",
+      "title": "Выявление пустого файла (0 байт)",
+      "status": "PASS",
+      "detail": "Размер 0 байт"
+    },
+    {
+      "id": "QA-BAD-04",
+      "title": "Отклонение повреждённого ZIP-архива",
+      "status": "PASS",
+      "detail": "BadZipFile корректно пойман"
+    },
+    {
+      "id": "QA-BAD-05",
+      "title": "Обнаружение path traversal (../) внутри ZIP-архива",
+      "status": "PASS",
+      "detail": "Обнаружен элемент '../escape.txt'"
+    },
+    {
+      "id": "QA-BAD-06",
+      "title": "Обнаружение null-байтов в текстовом файле",
+      "status": "PASS",
+      "detail": "Присутствует \\x00 в binary_in_text.txt"
+    },
+    {
+      "id": "QA-FILE-01",
+      "title": "Сохранность и читаемость валидных синтетических материалов (DOCX/PPTX/PNG/ZIP)",
+      "status": "PASS",
+      "detail": "DOCX=True, PPTX=True, PNG=True, ZIP=True"
+    },
+    {
+      "id": "QA-AUD-01",
+      "title": "Целостность хэш-цепочки аудит-лога (JSONL) и выявление подмены строки",
+      "status": "PASS",
+      "detail": "Исходная цепочка: intact=True; после правки строки 2: intact=False, broken_at_line=2"
+    },
+    {
+      "id": "QA-INT-01",
+      "title": "Сверка белых списков расширений между фронтами и back-IS (обнаружение дрифта)",
+      "status": "FAIL",
+      "detail": "Не поддержаны в back-IS (по умолчанию): из React=['.doc', '.jsx', '.ppt', '.tsx', '.webp']; из front/ui=['.doc', '.gz', '.odp', '.ods', '.odt', '.ppt', '.rtf', '.tar', '.webp', '.xls']"
+    }
+  ]
+}
